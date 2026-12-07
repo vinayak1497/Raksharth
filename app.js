@@ -101,6 +101,23 @@ const sampleOpportunities = {
   hotel: { name: "Northstar Hotel — napkins", units: 300, price: 260, variableCost: 150, fixedCost: 12000, advancePercent: 20, paymentDays: 45, availableCash: 25000 },
   studio: { name: "Studio 9 — tote bags", units: 80, price: 600, variableCost: 390, fixedCost: 1200, advancePercent: 50, paymentDays: 10, availableCash: 22000 },
 };
+const opportunityRows = [...document.querySelectorAll("[data-opportunity]")];
+opportunityRows.sort((left, right) => {
+  const leftAssessment = assessOpportunity(sampleOpportunities[left.dataset.opportunity]);
+  const rightAssessment = assessOpportunity(sampleOpportunities[right.dataset.opportunity]);
+  return Number(leftAssessment.risk !== "healthy") - Number(rightAssessment.risk !== "healthy")
+    || leftAssessment.cashGap - rightAssessment.cashGap
+    || rightAssessment.contribution - leftAssessment.contribution
+    || sampleOpportunities[left.dataset.opportunity].paymentDays - sampleOpportunities[right.dataset.opportunity].paymentDays;
+});
+for (const row of opportunityRows) {
+  const assessment = assessOpportunity(sampleOpportunities[row.dataset.opportunity]);
+  row.querySelector(".opportunity-result strong").textContent = currency.format(assessment.contribution);
+  const status = row.querySelector(".status");
+  status.className = `status ${assessment.risk === "healthy" ? "status-green" : "status-amber"}`;
+  status.textContent = assessment.risk === "healthy" ? "Healthy" : "Review";
+  row.parentElement.append(row);
+}
 document.querySelectorAll("[data-opportunity]").forEach((row) => {
   row.addEventListener("click", () => {
     document.querySelectorAll("[data-opportunity]").forEach((item) => item.classList.remove("selected"));
