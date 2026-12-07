@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Raksharth — Financial decision support</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Raksharth home"><span class="brand-mark">r.</span> raksharth</a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#opportunities">Opportunities</a>
+        <a href="#operations">Operations</a>
+      </nav>
+      <div class="profile"><span class="profile-dot">A</span><span>Ajay's Workshop</span><span class="chevron">⌄</span></div>
+    </header>
+
+    <main>
+      <section class="welcome" id="overview">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> SAMPLE BUSINESS PULSE</div>
+          <h1>Good morning, Ajay <span class="wave">✳</span></h1>
+          <p>Make your next move with the numbers in view.</p>
+        </div>
+        <button class="button button-dark" id="new-opportunity">＋ Evaluate an opportunity</button>
+      </section>
+
+      <section class="metric-grid" aria-label="Business summary">
+        <article class="metric-card"><div class="metric-label">Available working capital <span class="info" title="Cash available after near-term obligations">i</span></div><div class="metric-value">₹1,24,500</div><div class="metric-foot"><span class="positive">↑ 8.2%</span> vs. last month</div><div class="metric-icon mint">₹</div></article>
+        <article class="metric-card"><div class="metric-label">Revenue this month</div><div class="metric-value">₹3,82,400</div><div class="metric-foot"><span class="positive">↑ 12.4%</span> vs. last month</div><div class="sparkline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-label">Outstanding payments</div><div class="metric-value">₹68,000</div><div class="metric-foot">Across <strong>4 invoices</strong> <span class="metric-note">· ₹18k overdue</span></div><div class="metric-icon peach">↗</div></article>
+        <article class="metric-card"><div class="metric-label">Active opportunities</div><div class="metric-value">03</div><div class="metric-foot">Potential contribution <strong>₹94,200</strong></div><div class="metric-icon lavender">✳</div></article>
+      </section>
+
+      <section class="content-grid" id="opportunities">
+        <div class="panel opportunity-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow">DECISION DESK</div><h2>Opportunity pipeline</h2></div>
+            <a class="text-link" href="#evaluate">View all <span>↗</span></a>
+          </div>
+          <div class="opportunity-list">
+            <button class="opportunity-row selected" data-opportunity="cafe">
+              <span class="client-logo logo-coral">B</span><span class="opportunity-main"><strong>Bloom Café · 120 aprons</strong><small>Bulk order <span>·</span> Due in 2 days</small></span><span class="opportunity-result"><strong>₹38,400</strong><small>Est. contribution</small></span><span class="status status-green">Healthy</span><span class="row-arrow">↗</span>
+            </button>
+            <button class="opportunity-row" data-opportunity="hotel">
+              <span class="client-logo logo-blue">N</span><span class="opportunity-main"><strong>Northstar Hotel · 300 napkins</strong><small>New lead <span>·</span> Due in 5 days</small></span><span class="opportunity-result"><strong>₹42,000</strong><small>Est. contribution</small></span><span class="status status-amber">Review</span><span class="row-arrow">↗</span>
+            </button>
+            <button class="opportunity-row" data-opportunity="studio">
+              <span class="client-logo logo-yellow">S</span><span class="opportunity-main"><strong>Studio 9 · 80 tote bags</strong><small>Repeat customer <span>·</span> Due in 8 days</small></span><span class="opportunity-result"><strong>₹13,800</strong><small>Est. contribution</small></span><span class="status status-green">Healthy</span><span class="row-arrow">↗</span>
+            </button>
+          </div>
+          <div class="panel-foot"><span class="live-dot"></span> Ranked by contribution, cash gap &amp; payment risk</div>
+        </div>
+
+        <aside class="panel cash-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CASH FLOW</div><h2>Coming up</h2></div><button class="icon-button" aria-label="More cash flow options">···</button></div>
+          <div class="cash-summary"><span>Expected in next 14 days</span><strong>₹92,500</strong></div>
+          <div class="timeline">
+            <div class="timeline-item"><span class="timeline-marker in"></span><span class="timeline-copy"><strong>Bloom Café · 50% advance</strong><small>Expected today · Invoice #1048</small></span><b class="amount-in">+₹28,800</b></div>
+            <div class="timeline-item"><span class="timeline-marker out"></span><span class="timeline-copy"><strong>Fabric supplier · Order #221</strong><small>Due tomorrow · Raw materials</small></span><b class="amount-out">−₹16,200</b></div>
+            <div class="timeline-item"><span class="timeline-marker in"></span><span class="timeline-copy"><strong>Studio 9 · Balance payment</strong><small>Expected 16 May · Invoice #1042</small></span><b class="amount-in">+₹22,000</b></div>
+          </div>
+          <a class="text-link cash-link" href="#operations">Open cash flow <span>↗</span></a>
+        </aside>
+      </section>
+
+      <section class="content-grid lower-grid" id="operations">
+        <div class="panel workflow-panel">
+          <div class="panel-heading"><div><div class="eyebrow">FROM LEAD TO PAYMENT</div><h2>Business workflow</h2></div><span class="workflow-date">This month</span></div>
+          <div class="workflow">
+            <div class="workflow-step"><span class="step-icon step-lead">◎</span><span><strong>Leads</strong><small>12 new</small></span></div><span class="workflow-arrow">→</span>
+            <div class="workflow-step"><span class="step-icon step-order">▤</span><span><strong>Orders</strong><small>8 in progress</small></span></div><span class="workflow-arrow">→</span>
+            <div class="workflow-step"><span class="step-icon step-delivery">♧</span><span><strong>Fulfilment</strong><small>5 delivered</small></span></div><span class="workflow-arrow">→</span>
+            <div class="workflow-step"><span class="step-icon step-payment">₹</span><span><strong>Payments</strong><small>4 to collect</small></span></div>
+          </div>
+          <div class="workflow-progress"><span style="width: 68%"></span></div>
+          <div class="workflow-caption">68% of this month's orders have been fulfilled</div>
+        </div>
+        <div class="panel insight-panel"><div class="insight-badge">✳ &nbsp; FINANCIAL INSIGHT</div><h3>One small shift, healthier cash flow.</h3><p>Asking for a 40% advance on new bulk orders could cover material costs before production begins.</p><button class="text-link insight-link" id="insight-action">See how it affects Bloom Café <span>↗</span></button></div>
+      </section>
+
+      <section class="panel evaluator" id="evaluate">
+        <div class="panel-heading evaluator-heading"><div><div class="eyebrow">FINANCIAL FEASIBILITY · HUMAN-IN-THE-LOOP</div><h2>Evaluate a new opportunity</h2><p>Ground a promising lead in your costs, cash position and payment terms before you commit.</p></div><span class="deterministic-tag">DETERMINISTIC CALCULATION</span></div>
+        <form id="opportunity-form">
+          <div class="form-grid">
+            <label>Opportunity / customer<input name="name" value="Bloom Café — aprons" required maxlength="80"></label>
+            <label>Units<input name="units" type="number" min="1" step="1" value="120" required></label>
+            <label>Price per unit <span>(₹)</span><input name="price" type="number" min="0" step="0.01" value="800" required></label>
+            <label>Variable cost per unit <span>(₹)</span><input name="variableCost" type="number" min="0" step="0.01" value="430" required></label>
+            <label>Other order costs <span>(₹)</span><input name="fixedCost" type="number" min="0" step="0.01" value="5400" required></label>
+            <label>Advance from customer <span>(%)</span><input name="advancePercent" type="number" min="0" max="100" step="1" value="50" required></label>
+            <label>Payment after delivery <span>(days)</span><input name="paymentDays" type="number" min="0" step="1" value="14" required></label>
+            <label>Cash available for this order <span>(₹)</span><input name="availableCash" type="number" min="0" step="0.01" value="35000" required></label>
+          </div>
+          <div class="form-actions"><span class="validation-note">Estimates use the values you provide. Verify supplier quotes and customer terms.</span><button class="button button-green" type="submit">Calculate feasibility <span>→</span></button></div>
+        </form>
+        <div class="result-card" id="result" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="panel payments-panel">
+        <div class="panel-heading"><div><div class="eyebrow">ORDER-TO-CASH</div><h2>Recent orders &amp; payments</h2></div><button class="text-link" id="add-payment">＋ Add a record</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ORDER / CUSTOMER</th><th>AMOUNT</th><th>DELIVERY</th><th>PAYMENT</th><th>STATUS</th></tr></thead><tbody id="payment-rows">
+          <tr><td><strong>#1048</strong><span>Bloom Café</span></td><td>₹57,600</td><td>In production</td><td>₹28,800 advance</td><td><span class="status status-amber">In progress</span></td></tr>
+          <tr><td><strong>#1042</strong><span>Studio 9</span></td><td>₹44,000</td><td>Delivered · 8 May</td><td>₹22,000 pending</td><td><span class="status status-red">Payment due</span></td></tr>
+          <tr><td><strong>#1039</strong><span>Fern &amp; Form</span></td><td>₹31,500</td><td>Delivered · 6 May</td><td>Paid · 6 May</td><td><span class="status status-green">Complete</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <footer>Raksharth <span>·</span> Financial decisions, made clearer. <span class="footer-note">Illustrative dashboard data · Calculator runs locally.</span></footer>
+    </main>
+
+    <dialog id="approval-dialog" aria-labelledby="approval-title">
+      <div class="dialog-icon">✓</div><div class="eyebrow">HUMAN APPROVAL REQUIRED</div><h2 id="approval-title">Review before you commit</h2><p id="approval-copy"></p><p class="dialog-note">This prototype does not place orders or contact customers. Confirm your inputs and terms outside Raksharth before proceeding.</p><div class="dialog-actions"><button class="button button-light" id="cancel-approval">Go back</button><button class="button button-dark" id="confirm-approval">Mark reviewed</button></div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
