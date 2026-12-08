@@ -3,6 +3,7 @@ Secret/
 !.env.example
 node_modules/
 .next/
+.vercel/
 *.tsbuildinfo
 supabase/.temp/
 supabase/.branches/
@@ -12,3 +13,6 @@ playwright-report/
 integrations/waha/.env
 next-env.d.ts
 
+
+.vercel
+.env*
