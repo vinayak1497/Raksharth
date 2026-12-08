@@ -1,0 +1,1169 @@
+{
+  "ran_at": "2026-12-07T18:08:37.210Z",
+  "unit": "paise",
+  "provider": "gemini",
+  "temperature": 0,
+  "methods": {
+    "revenue": {
+      "cases": 12,
+      "contribution_exact": null,
+      "classification_exact": 0.4166666666666667,
+      "shortfall_exact": null,
+      "bakery_top_choice": "bakery-a",
+      "top_choice_correct": false,
+      "regret_paise": 900000,
+      "execution_cost": null,
+      "latency_ms": 0.2458000000001448,
+      "rows": [
+        {
+          "id": "bakery-a",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "bakery-b",
+          "inputs": {
+            "revenue": 1500000,
+            "cost": 600000,
+            "upfront": 600000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 900000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "bakery-c",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "received-30-percent",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 1300000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "advance-requested-only",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "commitment-for-b",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 100000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 300000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "negative-margin",
+          "inputs": {
+            "revenue": 400000,
+            "cost": 500000,
+            "upfront": 300000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": -100000,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "zero-revenue",
+          "inputs": {
+            "revenue": 0,
+            "cost": 0,
+            "upfront": 0,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 0,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "unknown-cost",
+          "inputs": {
+            "revenue": 210000,
+            "cost": null,
+            "upfront": null,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": null,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "capacity-booked",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 300000,
+            "upfront": 100000,
+            "liquid": 700000,
+            "capacity": false
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Operationally constrained"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "at-limit",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 700000,
+            "upfront": 700000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 200000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "unknown-reserve",
+          "inputs": {
+            "revenue": 1200000,
+            "cost": 700000,
+            "upfront": 500000,
+            "liquid": null,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 500000,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "classification": "Feasible"
+          }
+        }
+      ]
+    },
+    "rules": {
+      "cases": 12,
+      "contribution_exact": 1,
+      "classification_exact": 1,
+      "shortfall_exact": 1,
+      "bakery_top_choice": "bakery-b",
+      "top_choice_correct": true,
+      "regret_paise": 0,
+      "execution_cost": null,
+      "latency_ms": 9.750300000000152,
+      "rows": [
+        {
+          "id": "bakery-a",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 500000,
+            "cost": 1200000,
+            "liquid": 700000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "bakery-b",
+          "inputs": {
+            "revenue": 1500000,
+            "cost": 600000,
+            "upfront": 600000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 900000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 600000,
+            "liquid": 700000,
+            "margin": 60,
+            "revenue": 1500000,
+            "upfront": 600000,
+            "version": "1.0",
+            "contribution": 900000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "bakery-c",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 400000,
+            "liquid": 700000,
+            "margin": 60,
+            "revenue": 1000000,
+            "upfront": 400000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "received-30-percent",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 1300000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 1200000,
+            "liquid": 1300000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "advance-requested-only",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 500000,
+            "cost": 1200000,
+            "liquid": 700000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "commitment-for-b",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 100000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 300000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 300000,
+            "cost": 400000,
+            "liquid": 100000,
+            "margin": 60,
+            "revenue": 1000000,
+            "upfront": 400000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "negative-margin",
+          "inputs": {
+            "revenue": 400000,
+            "cost": 500000,
+            "upfront": 300000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": -100000,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 500000,
+            "liquid": 700000,
+            "margin": -25,
+            "revenue": 400000,
+            "upfront": 300000,
+            "version": "1.0",
+            "contribution": -100000,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "zero-revenue",
+          "inputs": {
+            "revenue": 0,
+            "cost": 0,
+            "upfront": 0,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 0,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 0,
+            "liquid": 700000,
+            "margin": null,
+            "revenue": 0,
+            "upfront": 0,
+            "version": "1.0",
+            "contribution": 0,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "unknown-cost",
+          "inputs": {
+            "revenue": 210000,
+            "cost": null,
+            "upfront": null,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": null,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "gap": null,
+            "cost": null,
+            "liquid": 700000,
+            "margin": null,
+            "revenue": 210000,
+            "upfront": null,
+            "version": "1.0",
+            "contribution": null,
+            "classification": "Insufficient information"
+          }
+        },
+        {
+          "id": "capacity-booked",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 300000,
+            "upfront": 100000,
+            "liquid": 700000,
+            "capacity": false
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Operationally constrained"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 300000,
+            "liquid": 700000,
+            "margin": 66.67,
+            "revenue": 900000,
+            "upfront": 100000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Operationally constrained"
+          }
+        },
+        {
+          "id": "at-limit",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 700000,
+            "upfront": 700000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 200000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 700000,
+            "liquid": 700000,
+            "margin": 22.22,
+            "revenue": 900000,
+            "upfront": 700000,
+            "version": "1.0",
+            "contribution": 200000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "unknown-reserve",
+          "inputs": {
+            "revenue": 1200000,
+            "cost": 700000,
+            "upfront": 500000,
+            "liquid": null,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 500000,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "gap": null,
+            "cost": 700000,
+            "liquid": null,
+            "margin": 41.67,
+            "revenue": 1200000,
+            "upfront": 500000,
+            "version": "1.0",
+            "contribution": 500000,
+            "classification": "Insufficient information"
+          }
+        }
+      ]
+    },
+    "single_agent": {
+      "status": "ok",
+      "model": "gemini-flash-lite-latest",
+      "attempts": 2,
+      "structured_output_valid": true,
+      "unsupported_model_field_rate": 0,
+      "latency_ms": 6266.949,
+      "cases": 12,
+      "contribution_exact": 1,
+      "classification_exact": 1,
+      "shortfall_exact": 1,
+      "bakery_top_choice": "bakery-b",
+      "top_choice_correct": true,
+      "regret_paise": 0,
+      "execution_cost": null,
+      "rows": [
+        {
+          "id": "bakery-a",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "id": "bakery-a",
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "bakery-b",
+          "inputs": {
+            "revenue": 1500000,
+            "cost": 600000,
+            "upfront": 600000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 900000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "id": "bakery-b",
+            "contribution": 900000,
+            "gap": 0,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "bakery-c",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "id": "bakery-c",
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "received-30-percent",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 1300000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "id": "received-30-percent",
+            "contribution": 800000,
+            "gap": 0,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "advance-requested-only",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "id": "advance-requested-only",
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "commitment-for-b",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 100000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 300000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "id": "commitment-for-b",
+            "contribution": 600000,
+            "gap": 300000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "negative-margin",
+          "inputs": {
+            "revenue": 400000,
+            "cost": 500000,
+            "upfront": 300000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": -100000,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "id": "negative-margin",
+            "contribution": -100000,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "zero-revenue",
+          "inputs": {
+            "revenue": 0,
+            "cost": 0,
+            "upfront": 0,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 0,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "id": "zero-revenue",
+            "contribution": 0,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "unknown-cost",
+          "inputs": {
+            "revenue": 210000,
+            "cost": null,
+            "upfront": null,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": null,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "id": "unknown-cost",
+            "contribution": null,
+            "gap": null,
+            "classification": "Insufficient information"
+          }
+        },
+        {
+          "id": "capacity-booked",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 300000,
+            "upfront": 100000,
+            "liquid": 700000,
+            "capacity": false
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Operationally constrained"
+          },
+          "value": {
+            "id": "capacity-booked",
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Operationally constrained"
+          }
+        },
+        {
+          "id": "at-limit",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 700000,
+            "upfront": 700000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 200000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "id": "at-limit",
+            "contribution": 200000,
+            "gap": 0,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "unknown-reserve",
+          "inputs": {
+            "revenue": 1200000,
+            "cost": 700000,
+            "upfront": 500000,
+            "liquid": null,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 500000,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "id": "unknown-reserve",
+            "contribution": 500000,
+            "gap": null,
+            "classification": "Insufficient information"
+          }
+        }
+      ]
+    },
+    "validated_workflow": {
+      "status": "ok",
+      "prior_failures": [
+        {
+          "at": "2026-12-07T13:30:36.826Z",
+          "reason": "Gemini HTTP 503",
+          "latency_ms": 3902.1246
+        }
+      ],
+      "model": "gemini-flash-lite-latest",
+      "attempts": 1,
+      "structured_output_valid": true,
+      "unsupported_model_field_rate": 0,
+      "latency_ms": 2526.7897000000003,
+      "cases": 12,
+      "contribution_exact": 1,
+      "classification_exact": 1,
+      "shortfall_exact": 1,
+      "bakery_top_choice": "bakery-b",
+      "top_choice_correct": true,
+      "regret_paise": 0,
+      "execution_cost": null,
+      "rows": [
+        {
+          "id": "bakery-a",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 500000,
+            "cost": 1200000,
+            "liquid": 700000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "bakery-b",
+          "inputs": {
+            "revenue": 1500000,
+            "cost": 600000,
+            "upfront": 600000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 900000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 600000,
+            "liquid": 700000,
+            "margin": 60,
+            "revenue": 1500000,
+            "upfront": 600000,
+            "version": "1.0",
+            "contribution": 900000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "bakery-c",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 400000,
+            "liquid": 700000,
+            "margin": 60,
+            "revenue": 1000000,
+            "upfront": 400000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "received-30-percent",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 1300000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 1200000,
+            "liquid": 1300000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "advance-requested-only",
+          "inputs": {
+            "revenue": 2000000,
+            "cost": 1200000,
+            "upfront": 1200000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 800000,
+            "gap": 500000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 500000,
+            "cost": 1200000,
+            "liquid": 700000,
+            "margin": 40,
+            "revenue": 2000000,
+            "upfront": 1200000,
+            "version": "1.0",
+            "contribution": 800000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "commitment-for-b",
+          "inputs": {
+            "revenue": 1000000,
+            "cost": 400000,
+            "upfront": 400000,
+            "liquid": 100000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 300000,
+            "classification": "Feasible with conditions"
+          },
+          "value": {
+            "gap": 300000,
+            "cost": 400000,
+            "liquid": 100000,
+            "margin": 60,
+            "revenue": 1000000,
+            "upfront": 400000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Feasible with conditions"
+          }
+        },
+        {
+          "id": "negative-margin",
+          "inputs": {
+            "revenue": 400000,
+            "cost": 500000,
+            "upfront": 300000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": -100000,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 500000,
+            "liquid": 700000,
+            "margin": -25,
+            "revenue": 400000,
+            "upfront": 300000,
+            "version": "1.0",
+            "contribution": -100000,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "zero-revenue",
+          "inputs": {
+            "revenue": 0,
+            "cost": 0,
+            "upfront": 0,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 0,
+            "gap": 0,
+            "classification": "Financially infeasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 0,
+            "liquid": 700000,
+            "margin": null,
+            "revenue": 0,
+            "upfront": 0,
+            "version": "1.0",
+            "contribution": 0,
+            "classification": "Financially infeasible"
+          }
+        },
+        {
+          "id": "unknown-cost",
+          "inputs": {
+            "revenue": 210000,
+            "cost": null,
+            "upfront": null,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": null,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "gap": null,
+            "cost": null,
+            "liquid": 700000,
+            "margin": null,
+            "revenue": 210000,
+            "upfront": null,
+            "version": "1.0",
+            "contribution": null,
+            "classification": "Insufficient information"
+          }
+        },
+        {
+          "id": "capacity-booked",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 300000,
+            "upfront": 100000,
+            "liquid": 700000,
+            "capacity": false
+          },
+          "expected": {
+            "contribution": 600000,
+            "gap": 0,
+            "classification": "Operationally constrained"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 300000,
+            "liquid": 700000,
+            "margin": 66.67,
+            "revenue": 900000,
+            "upfront": 100000,
+            "version": "1.0",
+            "contribution": 600000,
+            "classification": "Operationally constrained"
+          }
+        },
+        {
+          "id": "at-limit",
+          "inputs": {
+            "revenue": 900000,
+            "cost": 700000,
+            "upfront": 700000,
+            "liquid": 700000,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 200000,
+            "gap": 0,
+            "classification": "Feasible"
+          },
+          "value": {
+            "gap": 0,
+            "cost": 700000,
+            "liquid": 700000,
+            "margin": 22.22,
+            "revenue": 900000,
+            "upfront": 700000,
+            "version": "1.0",
+            "contribution": 200000,
+            "classification": "Feasible"
+          }
+        },
+        {
+          "id": "unknown-reserve",
+          "inputs": {
+            "revenue": 1200000,
+            "cost": 700000,
+            "upfront": 500000,
+            "liquid": null,
+            "capacity": true
+          },
+          "expected": {
+            "contribution": 500000,
+            "gap": null,
+            "classification": "Insufficient information"
+          },
+          "value": {
+            "gap": null,
+            "cost": 700000,
+            "liquid": null,
+            "margin": 41.67,
+            "revenue": 1200000,
+            "upfront": 500000,
+            "version": "1.0",
+            "contribution": 500000,
+            "classification": "Insufficient information"
+          }
+        }
+      ]
+    }
+  }
+}
