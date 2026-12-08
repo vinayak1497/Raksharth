@@ -66,7 +66,7 @@ For token-hash confirmation templates, set the confirmation link to `{{ .SiteURL
 - Set `AI_PROVIDER=gemini`, `GEMINI_API_KEY` and optionally `GEMINI_MODEL` for cloud classification and bounded recommendations. The default model alias is `gemini-flash-lite-latest`.
 - For local inference set `AI_PROVIDER=ollama`, `OLLAMA_URL` and an installed `OLLAMA_MODEL`. The deterministic companion works without either provider.
 - `GOOGLE_MAPS_API_KEY` enables owner-initiated Google Places Text Search on an already authorized project. Provider failure leaves manual capture and CSV import available.
-- WhatsApp is a local simulator. A saved incoming enquiry can create one linked unpriced opportunity. Record requirements and estimates before approval. Payments are manually recorded. Download proposal drafts as email files and scheduled meetings as calendar files. External delivery requires an owner action outside this app.
+- WhatsApp inbound enquiries run through the Azure WAHA gateway and n8n; see [WhatsApp Azure deployment](docs/whatsapp-azure-deployment.md). A saved incoming enquiry can create one linked unpriced opportunity. Record requirements and estimates before approval. Payments are manually recorded. Download proposal drafts as email files and scheduled meetings as calendar files. External delivery requires an owner action outside this app.
 
 ## Verification commands
 
@@ -99,5 +99,6 @@ The benchmark writes machine-readable results and a summary. `npm.cmd run benchm
 - [Product and development context](PROJECT_CONTEXT.md)
 - [Architecture diagrams](docs/ARCHITECTURE.md)
 - [API reference](docs/API.md)
+- [WhatsApp gateway on Azure](docs/whatsapp-azure-deployment.md)
 - [Research methodology and formulas](research/METHODOLOGY.md)
 - [Measured benchmark results](research/RESULTS.md)

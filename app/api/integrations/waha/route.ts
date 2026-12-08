@@ -1,18 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
-import { z } from 'zod';
-
-const event = z.object({
-  event: z.literal('message'),
-  session: z.string().min(1).max(80),
-  payload: z.object({
-    id: z.string().min(1).max(300),
-    from: z.string().regex(/^\d+@c\.us$/),
-    fromMe: z.literal(false),
-    body: z.string().trim().min(1).max(2000),
-    hasMedia: z.literal(false),
-  }),
-});
+import { wahaMessageEvent } from '@/lib/waha-event.mjs';
 
 export async function POST(request: Request) {
   const secret = process.env.WAHA_INGRESS_SECRET;
@@ -28,7 +16,7 @@ export async function POST(request: Request) {
   if (raw.length > 16_384) return new Response('Event too large', { status: 413 });
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { return new Response('Invalid JSON', { status: 400 }); }
-  const result = event.safeParse(parsed);
+  const result = wahaMessageEvent.safeParse(parsed);
   if (!result.success || result.data.session !== (process.env.WAHA_SESSION || 'default'))
     return Response.json({ accepted: false, reply: null });
   const { id, from, body } = result.data.payload;

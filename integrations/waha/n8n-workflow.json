@@ -1,27 +1,101 @@
 {
-  "name": "Raksharth WAHA intake and acknowledgement",
+  "name": "Raksharth WAHA Azure intake and acknowledgement",
   "nodes": [
     {
-      "parameters": {"httpMethod":"POST","path":"raksharth-waha","authentication":"headerAuth","responseMode":"onReceived","options":{}},
-      "id":"waha-webhook","name":"WAHA message","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[240,300],"webhookId":"raksharth-waha"
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "raksharth-waha",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "waha-webhook",
+      "name": "WAHA message",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "raksharth-waha"
     },
     {
-      "parameters": {"method":"POST","url":"https://YOUR-RAKSHARTH-HOST/api/integrations/waha","authentication":"genericCredentialType","genericAuthType":"httpHeaderAuth","sendBody":true,"specifyBody":"json","jsonBody":"={{ JSON.stringify($json.body) }}","options":{"timeout":12000}},
-      "id":"record-enquiry","name":"Record in Raksharth","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[480,300]
+      "parameters": {
+        "method": "POST",
+        "url": "https://raksharth.vercel.app/api/integrations/waha",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": { "timeout": 12000 }
+      },
+      "id": "record-enquiry",
+      "name": "Record in Raksharth",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
     },
     {
-      "parameters": {"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"combinator":"and","conditions":[{"id":"accepted","leftValue":"={{ $json.accepted }}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}]},"options":{}},
-      "id":"new-message","name":"New message?","type":"n8n-nodes-base.if","typeVersion":2.2,"position":[720,300]
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "accepted",
+              "leftValue": "={{ $json.accepted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "new-message",
+      "name": "New message?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
     },
     {
-      "parameters": {"method":"POST","url":"https://YOUR-WAHA-HOST/api/sendText","authentication":"genericCredentialType","genericAuthType":"httpHeaderAuth","sendBody":true,"specifyBody":"json","jsonBody":"={{ JSON.stringify({ session: 'default', chatId: $('WAHA message').item.json.body.payload.from, text: $json.reply }) }}","options":{"timeout":12000}},
-      "id":"acknowledge","name":"Send acknowledgement","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[960,240]
+      "parameters": {
+        "method": "POST",
+        "url": "http://AZURE_WAHA_TAILSCALE_IP:3000/api/sendText",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: 'default', chatId: $('WAHA message').item.json.body.payload.from, text: $json.reply }) }}",
+        "options": { "timeout": 12000 }
+      },
+      "id": "acknowledge",
+      "name": "Send acknowledgement",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 240]
     }
   ],
   "connections": {
-    "WAHA message":{"main":[[{"node":"Record in Raksharth","type":"main","index":0}]]},
-    "Record in Raksharth":{"main":[[{"node":"New message?","type":"main","index":0}]]},
-    "New message?":{"main":[[{"node":"Send acknowledgement","type":"main","index":0}],[]]}
+    "WAHA message": {
+      "main": [[{ "node": "Record in Raksharth", "type": "main", "index": 0 }]]
+    },
+    "Record in Raksharth": {
+      "main": [[{ "node": "New message?", "type": "main", "index": 0 }]]
+    },
+    "New message?": {
+      "main": [
+        [{ "node": "Send acknowledgement", "type": "main", "index": 0 }],
+        []
+      ]
+    }
   },
-  "settings":{"executionOrder":"v1"},"active":false
+  "settings": { "executionOrder": "v1" },
+  "active": false
 }

@@ -1,5 +1,12 @@
 # Azure WAHA and n8n setup
 
+> **Current production topology:** the live deployment uses the existing Azure
+> VM `waha-server` with WAHA bound to `127.0.0.1:3000`, private connectivity to
+> the AWS n8n host over Tailscale, and no public WAHA port or Caddy. See
+> [docs/whatsapp-azure-deployment.md](../../docs/whatsapp-azure-deployment.md)
+> for the verified configuration. The Caddy/public-HTTPS steps below are kept
+> as the original bootstrap reference and are not how production runs.
+
 This project contains an inbound WhatsApp enquiry bot. WAHA receives a text message, sends its `message` event to n8n, n8n calls Raksharth, and Raksharth stores the enquiry once. Acknowledgements are sent only for a newly recorded direct text message. The owner can then open Communication and create an unpriced opportunity from the enquiry.
 
 ## 1. Prepare Azure
@@ -26,15 +33,15 @@ Apply `20261208000100_waha_ingress.sql` to the linked Supabase project using `su
 
 ## 3. Import the n8n workflow
 
-Sign in to the empty workflow you linked. In its top menu choose **Import from File** and select `n8n-workflow.json`. Replace both `YOUR-...-HOST` URLs with your real HTTPS hostnames. In **WAHA message**, select an n8n Header Auth credential whose header is `X-Waha-Source` and whose value is the third secret in WAHA's `WHATSAPP_HOOK_CUSTOM_HEADERS`. In the **Record in Raksharth** HTTP Request node select another Header Auth credential whose header name is `x-raksharth-key` and whose value is `WAHA_INGRESS_SECRET`. In **Send acknowledgement**, select a third Header Auth credential with header `X-Api-Key` and the WAHA API key. Save and publish the workflow. Use the production webhook URL `https://rookiesn8n.me/webhook/raksharth-waha`.
+Sign in to the empty workflow you linked. In its top menu choose **Import from File** and select `n8n-workflow.json`. The Raksharth URL is already `https://raksharth.vercel.app/api/integrations/waha`; replace `AZURE_WAHA_TAILSCALE_IP` in the acknowledgement node with the Azure VM's Tailscale IPv4 address. In **WAHA message**, select an n8n Header Auth credential whose header is `X-Waha-Source` and whose value is the third secret in WAHA's `WHATSAPP_HOOK_CUSTOM_HEADERS`. In the **Record in Raksharth** HTTP Request node select another Header Auth credential whose header name is `x-raksharth-key` and whose value is `WAHA_INGRESS_SECRET`. In **Send acknowledgement**, select a third Header Auth credential with header `X-Api-Key` and the WAHA API key. Save and publish the workflow. Use the production webhook URL `https://rookiesn8n.me/webhook/raksharth-waha`.
 
-Set the WAHA `WHATSAPP_HOOK_URL` in the VM `.env` to that production n8n webhook URL, with `WHATSAPP_HOOK_EVENTS=message`. Restart WAHA with `docker compose up -d`. The session status must be running. If the webhook was configured directly in the WAHA session dashboard, enter the same URL and subscribe only to `message`.
+Configure exactly one webhook mechanism. Production uses the session-level webhook (`PUT /api/sessions/default`) with URL `https://rookiesn8n.me/webhook/raksharth-waha`, event `message`, and the `X-Waha-Source` header. Do not also set `WHATSAPP_HOOK_URL` for the same event. The session status must remain `WORKING`.
 
 ## 4. Test the full path
 
 Send a short text from a separate phone you control to the linked WhatsApp number. The workflow should show one execution. In Raksharth, open Communication and confirm the text appears as an incoming enquiry. The sender should receive the fixed acknowledgement once. Replaying the same WAHA message ID through n8n must not create a duplicate enquiry or second acknowledgement. Open the message in Raksharth, choose **Prepare opportunity draft**, then enter price, costs and customer details before requesting approval.
 
-The bot ignores self-sent messages, groups, media and empty text. It accepts direct WhatsApp IDs ending in `@c.us`. Other WAHA ID formats can be added after verifying their outbound addressing with the chosen engine. A failed n8n execution should be inspected and retried using the same WAHA message ID.
+The bot ignores self-sent messages, groups, media and empty text. It accepts direct WhatsApp IDs ending in either `@c.us` or `@lid`, and replies to the exact received identifier. `@lid` identifiers are not phone numbers and must never be truncated. A failed n8n execution should be inspected and retried using the same WAHA message ID.
 
 ## 5. Azure operating checks
 
