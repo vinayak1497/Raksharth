@@ -67,7 +67,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://AZURE_WAHA_TAILSCALE_IP:3000/api/sendText",
+        "url": "http://100.109.179.86:3000/api/sendText",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,

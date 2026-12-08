@@ -186,25 +186,26 @@ twice.
 
 ## Tailscale private connectivity
 
-Tailscale is installed on the Azure VM (`tailscale 1.106.4`). Login requires
-browser authorization in the operator's Tailscale account.
-
-On Azure:
+Tailscale is installed and authenticated on the Azure VM (`tailscale 1.106.4`,
+tailnet `tail3d94bc.ts.net`). The VM has private address `100.109.179.86` and
+MagicDNS name `waha-server.tail3d94bc.ts.net`. The private TCP proxy is active
+and restricted to the tailnet:
 
 ```bash
-sudo tailscale up            # prints an authorization URL; approve it
 sudo tailscale serve --bg --tcp=3000 tcp://127.0.0.1:3000
-tailscale ip -4              # private address used by n8n
 tailscale serve status
 ```
+
+Verified from the Azure VM over the private address: `GET /api/sessions` with
+`X-Api-Key` returned `200` on both the IP and the MagicDNS name.
 
 The private API endpoint for n8n is:
 
 ```text
-http://<AZURE_TAILSCALE_IP>:3000
+http://100.109.179.86:3000
 ```
 
-On the AWS EC2 instance that runs n8n:
+The AWS EC2 n8n host still has to join the same tailnet. On that instance:
 
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh
@@ -212,7 +213,7 @@ sudo tailscale up
 tailscale ip -4
 sudo docker ps                 # find the actual n8n container name
 sudo docker exec <n8n-container> node -e \
-  "fetch('http://<AZURE_TAILSCALE_IP>:3000/api/sessions').then(r=>console.log(r.status)).catch(console.error)"
+  "fetch('http://100.109.179.86:3000/api/sessions').then(r=>console.log(r.status)).catch(console.error)"
 ```
 
 `401` proves the network path works (authentication is required); `200`
@@ -236,13 +237,14 @@ The workflow has four nodes:
    Header Auth (`x-raksharth-key`, value `WAHA_INGRESS_SECRET`), bounded
    12 s timeout.
 3. **New message?** — continues only when the response has `accepted: true`.
-4. **Send acknowledgement** — `POST http://<AZURE_WAHA_TAILSCALE_IP>:3000/api/sendText`,
+4. **Send acknowledgement** — `POST http://100.109.179.86:3000/api/sendText`,
    Header Auth (`X-Api-Key`, value `WAHA_API_KEY`), replies to the exact
    `payload.from` identifier.
 
-Import, replace `AZURE_WAHA_TAILSCALE_IP` with the real Tailscale address,
-assign the three credentials in n8n's credential manager, then publish. The
-n8n webhook returned `404` until the workflow is imported and active.
+Import, assign the three credentials in n8n's credential manager, then
+publish. The repository workflow already contains the Azure Tailscale address;
+replace it only if the tailnet address changes. The n8n webhook returned `404`
+until the workflow is imported and active.
 
 Do not embed secrets in the workflow JSON. n8n credentials hold them.
 
