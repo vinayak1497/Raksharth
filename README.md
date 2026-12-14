@@ -91,8 +91,6 @@ npm.cmd run test:extensions
 
 The browser suites provision synthetic users or add records to the isolated QA workspace. They read the development project's fixture credential from `Secret/.env`. The extension suite uses the two fixture logins saved by the main acceptance suite. The main test records a public signup delivery block separately and uses a confirmed fixture to test subsequent business steps. The auth suite uses real hosted single-use tokens without depending on a mailbox. `TEST_APP_URL` selects another local server. Embedded PostgreSQL tests require neither cloud credentials nor Docker.
 
-The benchmark writes machine-readable results and a summary. `npm.cmd run benchmark -- --retry-pending` retries unavailable arms on the same model and fixtures while retaining prior provider failure evidence.
-
 ## Project references
 
 - [Implementation status](IMPLEMENTATION_STATUS.md)
