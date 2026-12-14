@@ -1,6 +1,6 @@
 # Raksharth
 
-A finance-first workspace for Indian microenterprise owners. Compare orders against working capital, approve affordable work, issue invoices and measure the actual outcome. All product routes run inside one Next.js application backed by Supabase Auth, PostgreSQL and private Storage.
+A finance-first workspace for Indian microenterprise owners. Compare orders against working capital, approve affordable work, issue invoices and measure the actual outcome. Basically, if don't need to think twice, should i pick this order or not (as a business owner)
 
 ## Run on this computer
 
